@@ -64,16 +64,18 @@
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5",
-    "reviewCount": "7"
+    "reviewCount": "9"
   },
   "review": [
-    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Mateus Leal" }, "reviewBody": "Ótimo trabalho, valeu Borin." },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Mateus L" }, "reviewBody": "Ótimo trabalho, valeu Borin." },
     { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Building Art" }, "reviewBody": "Ótimo atendimento, bons produtos!!" },
-    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Rafael Paiva" }, "reviewBody": "Ótimo atendimento!" },
-    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "ChristiaN RobertT" }, "reviewBody": "Muito bom... Aparelho perfeito! Uso e recomendo." },
-    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Paula Ferrari" }, "reviewBody": "Profissional de excelência, ótimo!!" },
-    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Laís Burjato" }, "reviewBody": "excelente! atendeu demais minhas expectativas" },
-    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "João Silva" }, "reviewBody": "Excelente trabalho. Parabéns!!" }
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Rafael P" }, "reviewBody": "Ótimo atendimento!" },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Christian R" }, "reviewBody": "Muito bom... Aparelho perfeito! Uso e recomendo." },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Paula F" }, "reviewBody": "Profissional de excelência, ótimo!!" },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Laís B" }, "reviewBody": "excelente! atendeu demais minhas expectativas" },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "João S" }, "reviewBody": "Excelente trabalho. Parabéns!!" },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Felipe R" }, "reviewBody": "Um ótimo técnico, trabalho excepcional, vale a pena" },
+    { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "author": { "@type": "Person", "name": "Cleiton S" }, "reviewBody": "Nicholas é um excelente profissional. Me auxiliou tirando todas as dúvidas antes e após a montagem do PC Gamer do meu filho. Super recomendo!!!" }
   ]
 }
 </script>
@@ -87,7 +89,7 @@
     {
       "@type": "Question",
       "name": "Quanto tempo leva a montagem?",
-      "acceptedAnswer": { "@type": "Answer", "text": "O prazo depende da disponibilidade das peças e do escopo da montagem. Depois de definir o projeto, combinamos todos os prazos com clareza." }
+      "acceptedAnswer": { "@type": "Answer", "text": "O prazo é de até 3 dias úteis para montagem e testes, contados a partir da disponibilidade de todas as peças. Assim que definirmos o projeto, alinhamos com você a previsão exata para o início e a entrega." }
     },
     {
       "@type": "Question",
@@ -857,34 +859,29 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
    Formato do keyframe muda conforme o padding do .wrap
    cresce nos breakpoints maiores.
 ========================================================= */
-.testi-slider { overflow: hidden; width: 100%; }
+.testi-slider { position: relative; width: 100%; }
 .testi-grid {
   display: flex;
-  width: max-content;
   gap: var(--space-4);
-  animation: testimonials-slide-mobile 42s linear infinite;
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--space-4);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-.testi-slider:hover .testi-grid,
-.testi-slider:focus-within .testi-grid { animation-play-state: paused; }
-@keyframes testimonials-slide-mobile {
-  0%, 8% { transform: translateX(0); }
-  92%, 100% { transform: translateX(calc(-100% + 100vw - 32px)); }
-}
-@keyframes testimonials-slide-tablet {
-  0%, 8% { transform: translateX(0); }
-  92%, 100% { transform: translateX(calc(-100% + 100vw - 48px)); }
-}
-@keyframes testimonials-slide-desktop {
-  0%, 8% { transform: translateX(0); }
-  92%, 100% { transform: translateX(calc(-100% + 1120px)); }
-}
+.testi-grid::-webkit-scrollbar { display: none; }
+.testi-slider .pcs-carousel__btn { top: 50%; margin-top: -22px; }
 .testi-card {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  flex: 0 0 calc(100vw - 32px);
+  flex: 0 0 clamp(260px, 82vw, 340px);
+  scroll-snap-align: start;
 }
 .testi-card__stars {
   color: var(--color-accent);
@@ -1134,7 +1131,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
   .process-step { padding: var(--space-6); }
   .process-step__num { width: 44px; height: 44px; margin-bottom: var(--space-5); }
 
-  .testi-grid { gap: var(--space-5); animation-name: testimonials-slide-tablet; }
+  .testi-grid { gap: var(--space-5); margin: 0 calc(var(--space-5) * -1); padding: var(--space-3) var(--space-5) var(--space-4); scroll-padding-left: var(--space-5); }
   .testi-card { flex-basis: min(340px, calc(100vw - 48px)); padding: var(--space-6); }
 
   .faq-item__q { font-size: var(--text-h4); padding: var(--space-6) 0; }
@@ -1172,7 +1169,9 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
   .nav-toggle { display: none; }
   .mobile-menu { display: none !important; }
 
-  .testi-grid { animation-name: testimonials-slide-desktop; }
+  .testi-grid { margin: calc(var(--space-3) * -1) calc(var(--space-1) * -1) calc(var(--space-4) * -1); padding: var(--space-3) var(--space-1) var(--space-6); scroll-padding-left: var(--space-1); scroll-behavior: smooth; }
+  .testi-card { flex: 0 0 calc((100% - 2 * var(--space-5)) / 3); }
+  .testi-slider .pcs-carousel__btn.is-active { display: flex; }
 }
 </style>
 </head>
@@ -1455,7 +1454,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <li>Instalação de water cooler</li>
           <li>Avaliação de compatibilidade</li>
         </ul>
-        <a href="https://wa.me/5514997855014?text=Ol%C3%A1%2C%20Borin%20Hardware!%20Quero%20planejar%20um%20upgrade%20no%20meu%20PC%20(troca%20de%20placa%20de%20v%C3%ADdeo%2C%20SSD%2C%20water%20cooler%20ou%20avalia%C3%A7%C3%A3o%20de%20compatibilidade)." class="btn btn--ghost btn--block" target="_blank" rel="noopener">Planejar meu upgrade</a>
+        <a href="https://wa.me/5514997855014?text=Ol%C3%A1%2C%20Borin%20Hardware!%20Quero%20planejar%20um%20upgrade%20no%20meu%20PC%20(troca%20de%20placa%20de%20v%C3%ADdeo%2C%20SSD%2C%20water%20cooler%20ou%20avalia%C3%A7%C3%A3o%20de%20compatibilidade)." class="btn btn--ghost btn--block" target="_blank" rel="noopener">Simular upgrade</a>
       </div>
       <div class="config-card config-card--featured reveal tilt-card">
         <span class="config-card__badge">Manutenção</span>
@@ -1467,7 +1466,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <li>Atualizações e drivers</li>
           <li>Instalação dos principais programas</li>
         </ul>
-        <a href="https://wa.me/5514997855014?text=Ol%C3%A1%2C%20Borin%20Hardware!%20Quero%20fazer%20manuten%C3%A7%C3%A3o%20no%20meu%20PC%20(formata%C3%A7%C3%A3o%2C%20limpeza%20interna%2C%20atualiza%C3%A7%C3%B5es%20e%20instala%C3%A7%C3%A3o%20de%20programas)." class="btn btn--primary btn--block" target="_blank" rel="noopener">Quero fazer manutenção</a>
+        <a href="https://wa.me/5514997855014?text=Ol%C3%A1%2C%20Borin%20Hardware!%20Quero%20fazer%20manuten%C3%A7%C3%A3o%20no%20meu%20PC%20(formata%C3%A7%C3%A3o%2C%20limpeza%20interna%2C%20atualiza%C3%A7%C3%B5es%20e%20instala%C3%A7%C3%A3o%20de%20programas)." class="btn btn--primary btn--block" target="_blank" rel="noopener">Agendar revisão</a>
       </div>
       <div class="config-card reveal tilt-card">
         <span class="config-card__badge">Acompanhamento</span>
@@ -1479,7 +1478,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <li>Instalação de componentes</li>
           <li>Orientação sobre os próximos passos</li>
         </ul>
-        <a href="https://wa.me/5514997855014?text=Ol%C3%A1%2C%20Borin%20Hardware!%20Preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20no%20meu%20PC%20(identifica%C3%A7%C3%A3o%20de%20falhas%2C%20componentes%20queimados%20ou%20instala%C3%A7%C3%A3o%20de%20pe%C3%A7as)." class="btn btn--ghost btn--block" target="_blank" rel="noopener">Falar com a Borin</a>
+        <a href="https://wa.me/5514997855014?text=Ol%C3%A1%2C%20Borin%20Hardware!%20Preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20no%20meu%20PC%20(identifica%C3%A7%C3%A3o%20de%20falhas%2C%20componentes%20queimados%20ou%20instala%C3%A7%C3%A3o%20de%20pe%C3%A7as)." class="btn btn--ghost btn--block" target="_blank" rel="noopener">Solicitar diagnóstico</a>
       </div>
     </div>
   </div>
@@ -1494,13 +1493,15 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
       <h2>O que nossos clientes dizem</h2>
     </div>
     <div class="testi-slider" aria-label="Avaliações de clientes">
+      <button type="button" class="pcs-carousel__btn pcs-carousel__btn--prev" aria-label="Anterior" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" class="pcs-carousel__btn pcs-carousel__btn--next" aria-label="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
       <div class="testi-grid">
         <div class="testi-card reveal">
           <div class="testi-card__stars" aria-hidden="true">★★★★★</div>
           <p>"Ótimo trabalho, valeu Borin."</p>
           <div class="testi-card__author">
             <div class="testi-avatar">M</div>
-            <div><div class="testi-author-name">Mateus Leal</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+            <div><div class="testi-author-name">Mateus L</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
           </div>
         </div>
         <div class="testi-card reveal">
@@ -1516,7 +1517,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <p>"Ótimo atendimento!"</p>
           <div class="testi-card__author">
             <div class="testi-avatar">R</div>
-            <div><div class="testi-author-name">Rafael Paiva</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+            <div><div class="testi-author-name">Rafael P</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
           </div>
         </div>
         <div class="testi-card reveal">
@@ -1524,7 +1525,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <p>"Muito bom... Aparelho perfeito! Uso e recomendo."</p>
           <div class="testi-card__author">
             <div class="testi-avatar">C</div>
-            <div><div class="testi-author-name">ChristiaN RobertT</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+            <div><div class="testi-author-name">Christian R</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
           </div>
         </div>
         <div class="testi-card reveal">
@@ -1532,7 +1533,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <p>"Profissional de excelência, ótimo!!"</p>
           <div class="testi-card__author">
             <div class="testi-avatar">P</div>
-            <div><div class="testi-author-name">Paula Ferrari</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+            <div><div class="testi-author-name">Paula F</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
           </div>
         </div>
         <div class="testi-card reveal">
@@ -1540,7 +1541,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <p>"excelente! atendeu demais minhas expectativas"</p>
           <div class="testi-card__author">
             <div class="testi-avatar">L</div>
-            <div><div class="testi-author-name">Laís Burjato</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+            <div><div class="testi-author-name">Laís B</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
           </div>
         </div>
         <div class="testi-card reveal">
@@ -1548,7 +1549,23 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           <p>"Excelente trabalho. Parabéns!!"</p>
           <div class="testi-card__author">
             <div class="testi-avatar">J</div>
-            <div><div class="testi-author-name">João Silva</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+            <div><div class="testi-author-name">João S</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+          </div>
+        </div>  
+        <div class="testi-card reveal">
+          <div class="testi-card__stars" aria-hidden="true">★★★★★</div>
+          <p>"Um ótimo técnico, trabalho excepcional, vale a pena"</p>
+          <div class="testi-card__author">
+            <div class="testi-avatar">J</div>
+            <div><div class="testi-author-name">Felipe R</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-card__stars" aria-hidden="true">★★★★★</div>
+          <p>"Nicholas é um excelente profissional. Me auxiliou tirando todas as dúvidas antes e após a montagem do PC Gamer do meu filho. Super recomendo!!!"</p>
+          <div class="testi-card__author">
+            <div class="testi-avatar">J</div>
+            <div><div class="testi-author-name">Cleiton S</div><div class="testi-author-role">Cliente Borin Hardware</div></div>
           </div>
         </div>
       </div>
@@ -1570,7 +1587,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
           Quanto tempo leva a montagem?
           <span class="faq-item__icon"></span>
         </button>
-        <div class="faq-item__a"><p>O prazo depende da disponibilidade das peças e do escopo da montagem. Depois de definir o projeto, combinamos todos os prazos com clareza.</p></div>
+        <div class="faq-item__a"><p>O prazo é de até 3 dias úteis para montagem e testes, contados a partir da disponibilidade de todas as peças. Assim que definirmos o projeto, alinhamos com você a previsão exata para o início e a entrega.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-item__q" aria-expanded="false">
@@ -1918,12 +1935,11 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
   }
 })();
 
-/* Carrossel de PCs (desktop) */
-(function(){
-  var wrap=document.querySelector('.pcs-carousel'); if(!wrap) return;
-  var grid=wrap.querySelector('.pcs-showcase-grid');
+/* Carrosséis com setas (desktop): PCs montados e avaliações */
+document.querySelectorAll('.pcs-carousel, .testi-slider').forEach(function(wrap){
+  var grid=wrap.querySelector('.pcs-showcase-grid, .testi-grid'); if(!grid) return;
   var prev=wrap.querySelector('.pcs-carousel__btn--prev'), next=wrap.querySelector('.pcs-carousel__btn--next');
-  function step(){ var c=grid.querySelector('.pc-card'); return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(grid).columnGap)||0) : 300; }
+  function step(){ var c=grid.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(grid).columnGap)||0) : 300; }
   function update(){
     var overflow=grid.scrollWidth-grid.clientWidth>4;
     [prev,next].forEach(function(b){ b.classList.toggle('is-active',overflow); });
@@ -1935,7 +1951,7 @@ p.lead { font-size: var(--text-body-lg); line-height: 1.5; }
   grid.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   update();
-})();
+});
 </script>
 </body>
 </html>
